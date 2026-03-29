@@ -1,0 +1,38 @@
+
+> frontend@0.0.0 build
+> vite build
+
+[36mvite v8.0.3 [32mbuilding client environment for production...[36m[39m
+[2Ktransforming...✓ 75 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.48 kB │ gzip:  0.31 kB
+dist/assets/index-BsP7vXLp.css   14.73 kB │ gzip:  3.41 kB
+dist/assets/index-Dat897-p.js   256.91 kB │ gzip: 81.42 kB
+
+[31m✗[39m Build failed in 245ms
+[31merror during build:
+[31mBuild failed with 1 error:
+
+Error: [vite]: Rolldown failed to resolve import "react-router-dom" from "D:/project/ET_AI_Hackathon/frontend/src/App.jsx".
+This is most likely unintended because it can break your application at runtime.
+If you do want to externalize this module explicitly add it to
+`build.rollupOptions.external`
+    at viteLog (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/vite/dist/node/chunks/node.js:32942:57)
+    at file:///D:/project/ET_AI_Hackathon/frontend/node_modules/vite/dist/node/chunks/node.js:32978:71
+    at onwarn (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/@vitejs/plugin-react/dist/index.js:40:7)
+    at file:///D:/project/ET_AI_Hackathon/frontend/node_modules/vite/dist/node/chunks/node.js:32978:28
+    at onRollupLog (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/vite/dist/node/chunks/node.js:32973:63)
+    at onLog (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/vite/dist/node/chunks/node.js:32743:4)
+    at file:///D:/project/ET_AI_Hackathon/frontend/node_modules/rolldown/dist/shared/rolldown-build-CPrIX9V6.mjs:49:26
+    at logger (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/rolldown/dist/shared/rolldown-build-CPrIX9V6.mjs:40:3)
+    at onLog (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/rolldown/dist/shared/bindingify-input-options-e7ze4hPR.mjs:1972:32)[31m
+    at aggregateBindingErrorsIntoJsError (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/rolldown/dist/shared/error-BLhcSyeg.mjs:48:18)
+    at unwrapBindingResult (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/rolldown/dist/shared/error-BLhcSyeg.mjs:18:128)
+    at #build (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/rolldown/dist/shared/rolldown-build-CPrIX9V6.mjs:3313:34)
+    at async buildEnvironment (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/vite/dist/node/chunks/node.js:32849:64)
+    at async Object.build (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/vite/dist/node/chunks/node.js:33271:19)
+    at async Object.buildApp (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/vite/dist/node/chunks/node.js:33268:153)
+    at async CAC.<anonymous> (file:///D:/project/ET_AI_Hackathon/frontend/node_modules/vite/dist/node/cli.js:778:3) {
+  errors: [Getter/Setter]
+}[39m

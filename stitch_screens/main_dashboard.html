@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard | MoneyMentor AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#32353d",
+                        "secondary-container": "#3d4757",
+                        "surface-container": "#1d2027",
+                        "on-secondary-fixed-variant": "#3d4757",
+                        "on-tertiary-fixed": "#271900",
+                        "on-tertiary": "#412d00",
+                        "surface-bright": "#363941",
+                        "on-surface-variant": "#b9cbb9",
+                        "secondary-fixed": "#d9e3f7",
+                        "primary": "#f1ffef",
+                        "on-primary-container": "#007139",
+                        "outline-variant": "#3b4b3d",
+                        "surface-dim": "#10131b",
+                        "surface-container-high": "#272a32",
+                        "on-error": "#690005",
+                        "surface": "#10131b",
+                        "surface-container-low": "#181b23",
+                        "tertiary-container": "#ffd999",
+                        "primary-fixed-dim": "#00e479",
+                        "primary-container": "#00ff88",
+                        "background": "#10131b",
+                        "on-primary-fixed": "#00210c",
+                        "on-secondary": "#273140",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#60ff99",
+                        "on-secondary-fixed": "#121c2a",
+                        "on-primary": "#003919",
+                        "secondary-fixed-dim": "#bdc7da",
+                        "surface-container-lowest": "#0b0e15",
+                        "on-surface": "#e0e2ed",
+                        "tertiary-fixed-dim": "#ffba20",
+                        "secondary": "#bdc7da",
+                        "inverse-primary": "#006d37",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2d3038",
+                        "surface-variant": "#32353d",
+                        "inverse-surface": "#e0e2ed",
+                        "on-background": "#e0e2ed",
+                        "on-secondary-container": "#acb6c8",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#ffdea8",
+                        "on-primary-fixed-variant": "#005228",
+                        "tertiary": "#fffaf7",
+                        "on-tertiary-fixed-variant": "#5e4200",
+                        "on-tertiary-container": "#815b00",
+                        "surface-tint": "#00e479",
+                        "outline": "#849585"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"],
+                        "mono": ["DM Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(15, 21, 32, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 136, 0.08);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 255, 136, 0.2);
+            box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.05);
+        }
+        .text-glow-green {
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.4);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #32353d; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#080B12] text-[#F0F4FF] font-['Plus_Jakarta_Sans'] selection:bg-primary-container/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-10 h-16 max-w-[1100px] left-1/2 -translate-x-1/2 bg-[#080B12] border-b border-white/5 font-['Plus_Jakarta_Sans'] text-[#F0F4FF]">
+<div class="text-xl font-bold tracking-tight text-[#00FF88]">MoneyMentor AI</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#00FF88] font-bold hover:text-[#00FF88] transition-colors" href="#">Dashboard</a>
+<a class="text-[#F0F4FF]/70 hover:text-[#00FF88] transition-colors" href="#">Portfolio</a>
+<a class="text-[#F0F4FF]/70 hover:text-[#00FF88] transition-colors" href="#">Analytics</a>
+<a class="text-[#F0F4FF]/70 hover:text-[#00FF88] transition-colors" href="#">Settings</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#F0F4FF]/70 hover:text-[#00FF88] transition-colors">logout</button>
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-[10px] font-bold border border-white/10" title="User Initials Avatar">JD</div>
+</div>
+</nav>
+<main class="pt-24 pb-20 px-6 max-w-[1100px] mx-auto min-h-screen">
+<!-- Welcome Header -->
+<header class="mb-12">
+<h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-2">
+                Good morning, <span class="text-primary-container">Arjun</span>.
+            </h1>
+<p class="text-[#F0F4FF]/60 text-lg">Here's your financial snapshot for today.</p>
+</header>
+<!-- Main Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Score Hero Card (4/12 width) -->
+<section class="lg:col-span-5 glass-card rounded-2xl p-8 flex flex-col items-center justify-center text-center relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-container/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<h2 class="font-label text-xs uppercase tracking-widest text-[#F0F4FF]/50 mb-8">Financial Health Score</h2>
+<div class="relative w-64 h-64 mb-6">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background Circle -->
+<circle class="text-white/5" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-width="8"></circle>
+<!-- Progress Circle -->
+<circle class="text-primary-container" cx="50" cy="50" fill="transparent" r="42" stroke="currentColor" stroke-dasharray="264" stroke-dashoffset="47.5" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-mono text-[72px] leading-none font-medium text-primary-container text-glow-green">82</span>
+<span class="font-bold text-xl text-primary-container">Grade A</span>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<p class="font-bold text-xl text-[#F0F4FF]">Excellent</p>
+</div>
+<p class="text-xs text-[#F0F4FF]/40">Last updated: May 24, 2024 • 09:12 AM</p>
+</div>
+</section>
+<!-- 6 Dimension Grid (7/12 width) -->
+<section class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Emergency Fund -->
+<div class="glass-card rounded-xl p-5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary-container bg-primary-container/10 p-2 rounded-lg">shield</span>
+<span class="font-mono text-xs text-primary-container">95%</span>
+</div>
+<h3 class="font-bold mb-3">Emergency Fund</h3>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[95%]"></div>
+</div>
+<p class="mt-3 text-xs text-[#F0F4FF]/50">6 months of expenses covered</p>
+</div>
+<!-- Insurance -->
+<div class="glass-card rounded-xl p-5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary-fixed-dim bg-tertiary-fixed-dim/10 p-2 rounded-lg">health_and_safety</span>
+<span class="font-mono text-xs text-tertiary-fixed-dim">60%</span>
+</div>
+<h3 class="font-bold mb-3">Insurance</h3>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[60%]"></div>
+</div>
+<p class="mt-3 text-xs text-[#F0F4FF]/50">Term life update recommended</p>
+</div>
+<!-- Investments -->
+<div class="glass-card rounded-xl p-5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary-container bg-primary-container/10 p-2 rounded-lg">trending_up</span>
+<span class="font-mono text-xs text-primary-container">88%</span>
+</div>
+<h3 class="font-bold mb-3">Investments</h3>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[88%]"></div>
+</div>
+<p class="mt-3 text-xs text-[#F0F4FF]/50">SIPs running optimally</p>
+</div>
+<!-- Debt Management -->
+<div class="glass-card rounded-xl p-5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary-container bg-primary-container/10 p-2 rounded-lg">account_balance_wallet</span>
+<span class="font-mono text-xs text-primary-container">92%</span>
+</div>
+<h3 class="font-bold mb-3">Debt</h3>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[92%]"></div>
+</div>
+<p class="mt-3 text-xs text-[#F0F4FF]/50">Low interest-to-income ratio</p>
+</div>
+<!-- Tax Optimization -->
+<div class="glass-card rounded-xl p-5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-tertiary-fixed-dim bg-tertiary-fixed-dim/10 p-2 rounded-lg">receipt_long</span>
+<span class="font-mono text-xs text-tertiary-fixed-dim">45%</span>
+</div>
+<h3 class="font-bold mb-3">Tax Planning</h3>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-fixed-dim w-[45%]"></div>
+</div>
+<p class="mt-3 text-xs text-[#F0F4FF]/50">80C limit not fully utilized</p>
+</div>
+<!-- Retirement -->
+<div class="glass-card rounded-xl p-5">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-error bg-error/10 p-2 rounded-lg">forest</span>
+<span class="font-mono text-xs text-error">22%</span>
+</div>
+<h3 class="font-bold mb-3">Retirement</h3>
+<div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-error w-[22%]"></div>
+</div>
+<p class="mt-3 text-xs text-[#F0F4FF]/50">Projection gap identified</p>
+</div>
+</section>
+<!-- AI Insights (Full width) -->
+<section class="lg:col-span-12 glass-card rounded-2xl p-8">
+<div class="flex flex-col md:flex-row gap-8">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="text-xl font-bold">Gemini Analysis</h2>
+</div>
+<div class="space-y-4 text-[#F0F4FF]/80 leading-relaxed">
+<p>Arjun, your financial foundation is exceptionally strong in the short-term. Your <span class="text-primary-container font-medium">82 score</span> reflects disciplined emergency savings and low toxic debt. However, long-term projections suggest your current equity allocation won't sustain your desired lifestyle post-retirement.</p>
+<p>The transition from the old tax regime to the new one may yield a <span class="text-primary-container font-mono">₹42,000</span> annual saving based on your current bracket.</p>
+</div>
+</div>
+<div class="flex-1 bg-white/5 rounded-xl p-6">
+<h3 class="font-label text-xs uppercase tracking-widest text-primary-container mb-6">Recommendations</h3>
+<ul class="space-y-4">
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-6 h-6 rounded-full bg-primary-container text-[#080B12] flex items-center justify-center font-bold text-xs">1</span>
+<p class="text-sm">Increase Diversified Equity SIP by 15% to bridge retirement gap.</p>
+</li>
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-6 h-6 rounded-full bg-primary-container text-[#080B12] flex items-center justify-center font-bold text-xs">2</span>
+<p class="text-sm">Shift ₹1.5L to PPF before March 31st for maximum 80C benefits.</p>
+</li>
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-6 h-6 rounded-full bg-primary-container text-[#080B12] flex items-center justify-center font-bold text-xs">3</span>
+<p class="text-sm">Renew your Health Insurance with a 'Super Top-up' plan.</p>
+</li>
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-6 h-6 rounded-full bg-primary-container text-[#080B12] flex items-center justify-center font-bold text-xs">4</span>
+<p class="text-sm">Review Underperforming Large Cap Fund in your portfolio.</p>
+</li>
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-6 h-6 rounded-full bg-primary-container text-[#080B12] flex items-center justify-center font-bold text-xs">5</span>
+<p class="text-sm">Consolidate legacy savings accounts to reduce maintenance fees.</p>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- FIRE Plan CTA -->
+<section class="lg:col-span-12 relative overflow-hidden rounded-2xl glass-card p-1">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/20 via-transparent to-transparent z-0"></div>
+<div class="relative z-10 flex flex-col md:flex-row items-center justify-between p-8 md:p-12 gap-8">
+<div class="max-w-xl">
+<h2 class="text-3xl font-extrabold mb-4 leading-tight">Ready for your <span class="text-primary-container">FIRE roadmap?</span></h2>
+<p class="text-[#F0F4FF]/60 text-lg">Calculate your Financial Independence, Retire Early age with AI-powered precision and market-risk modeling.</p>
+</div>
+<button class="whitespace-nowrap bg-primary-container text-[#080B12] font-bold py-4 px-10 rounded-full hover:shadow-[0_0_20px_rgba(0,255,136,0.3)] transition-all transform active:scale-95 flex items-center gap-2 group">
+                        Generate My FIRE Plan
+                        <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary-container/10 rounded-full blur-3xl"></div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full max-w-[1100px] mx-auto px-10 py-12 flex flex-col items-center gap-4 bg-[#0F1520] rounded-t-2xl shadow-[0_-20px_40px_rgba(0,255,136,0.02)]">
+<div class="text-[#00FF88] font-black text-xl tracking-tight">MoneyMentor AI</div>
+<div class="flex gap-8 mb-4">
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 hover:text-[#00FF88] transition-opacity" href="#">Hackathon Info</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 hover:text-[#00FF88] transition-opacity" href="#">AI Ethics</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 hover:text-[#00FF88] transition-opacity focus:underline decoration-[#00FF88]" href="#">Privacy</a>
+</div>
+<p class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#F0F4FF]/40 text-center">
+            © 2024 MoneyMentor AI. Built for the Future of Finance. Powered by Advanced AI.
+        </p>
+</footer>
+</body></html>

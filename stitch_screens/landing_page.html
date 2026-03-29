@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MoneyMentor AI | Your AI Financial Advisor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#32353d",
+                        "secondary-container": "#3d4757",
+                        "surface-container": "#1d2027",
+                        "on-secondary-fixed-variant": "#3d4757",
+                        "on-tertiary-fixed": "#271900",
+                        "on-tertiary": "#412d00",
+                        "surface-bright": "#363941",
+                        "on-surface-variant": "#b9cbb9",
+                        "secondary-fixed": "#d9e3f7",
+                        "primary": "#f1ffef",
+                        "on-primary-container": "#007139",
+                        "outline-variant": "#3b4b3d",
+                        "surface-dim": "#10131b",
+                        "surface-container-high": "#272a32",
+                        "on-error": "#690005",
+                        "surface": "#10131b",
+                        "surface-container-low": "#181b23",
+                        "tertiary-container": "#ffd999",
+                        "primary-fixed-dim": "#00e479",
+                        "primary-container": "#00ff88",
+                        "background": "#10131b",
+                        "on-primary-fixed": "#00210c",
+                        "on-secondary": "#273140",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#60ff99",
+                        "on-secondary-fixed": "#121c2a",
+                        "on-primary": "#003919",
+                        "secondary-fixed-dim": "#bdc7da",
+                        "surface-container-lowest": "#0b0e15",
+                        "on-surface": "#e0e2ed",
+                        "tertiary-fixed-dim": "#ffba20",
+                        "secondary": "#bdc7da",
+                        "inverse-primary": "#006d37",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2d3038",
+                        "surface-variant": "#32353d",
+                        "inverse-surface": "#e0e2ed",
+                        "on-background": "#e0e2ed",
+                        "on-secondary-container": "#acb6c8",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#ffdea8",
+                        "on-primary-fixed-variant": "#005228",
+                        "tertiary": "#fffaf7",
+                        "on-tertiary-fixed-variant": "#5e4200",
+                        "on-tertiary-container": "#815b00",
+                        "surface-tint": "#00e479",
+                        "outline": "#849585"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"],
+                        "mono": ["DM Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #080B12;
+            color: #F0F4FF;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .grid-dots {
+            background-image: radial-gradient(#00FF88 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.03;
+        }
+        .glass-card {
+            background: rgba(15, 21, 32, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 136, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 255, 136, 0.2);
+            box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.05);
+        }
+        .neo-button-glow:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Grid Background -->
+<div class="fixed inset-0 grid-dots pointer-events-none z-0"></div>
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-10 h-16 max-w-[1100px] left-1/2 -translate-x-1/2 bg-[#080B12] border-b border-white/5 font-['Plus_Jakarta_Sans'] text-[#F0F4FF]">
+<div class="text-xl font-bold tracking-tight text-[#00FF88]">MoneyMentor AI</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-[#00FF88] font-bold transition-colors" href="#">Home</a>
+<a class="text-[#F0F4FF]/70 hover:text-[#00FF88] transition-colors" href="#">Features</a>
+<a class="text-[#F0F4FF]/70 hover:text-[#00FF88] transition-colors" href="#">Pricing</a>
+<a class="text-[#F0F4FF]/70 hover:text-[#00FF88] transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+</a>
+</nav>
+<button class="md:hidden material-symbols-outlined text-[#00FF88]">menu</button>
+</header>
+<main class="relative z-10 pt-32 pb-20 px-6 max-w-[1100px] mx-auto min-h-screen flex flex-col justify-center">
+<!-- Hero Section -->
+<div class="text-center mb-24">
+<h1 class="text-5xl md:text-[72px] font-extrabold leading-[1.1] tracking-tight mb-8 text-on-surface">
+                Your AI Financial Advisor.<br/>
+<span class="text-primary-container">Free. Forever.</span>
+</h1>
+<p class="max-w-2xl mx-auto text-on-surface-variant text-lg md:text-xl leading-relaxed mb-12">
+                95% of Indians don't have a financial plan. Most financial advisors cost <span class="font-mono text-primary-container">₹25,000/year</span> and serve only the rich. MoneyMentor changes that — powered by Gemini AI.
+            </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6">
+<button class="w-full md:w-auto px-10 py-4 bg-primary-container text-surface-container-lowest font-bold rounded-full transition-all neo-button-glow flex items-center justify-center gap-2 group">
+                    Check My Money Health 
+                    <span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+<button class="w-full md:w-auto px-10 py-4 border-2 border-primary-container/30 text-primary-container font-bold rounded-full hover:bg-primary-container/5 transition-all flex items-center justify-center gap-2">
+                    Plan My FIRE Journey
+                    <span class="material-symbols-outlined">local_fire_department</span>
+</button>
+</div>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-32">
+<div class="glass-card p-8 rounded-2xl relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-5 text-primary-container">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+<div class="font-mono text-4xl font-bold text-primary-container mb-2">14 Cr+</div>
+<div class="text-on-surface-variant text-sm uppercase tracking-widest font-bold">Demat Accounts</div>
+</div>
+<div class="glass-card p-8 rounded-2xl relative overflow-hidden border-primary-container/20">
+<div class="absolute -right-4 -top-4 opacity-5 text-primary-container">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<div class="font-mono text-4xl font-bold text-primary-container mb-2">₹25,000/yr</div>
+<div class="text-on-surface-variant text-sm uppercase tracking-widest font-bold">Average Advisor Fee</div>
+</div>
+<div class="glass-card p-8 rounded-2xl relative overflow-hidden">
+<div class="absolute -right-4 -top-4 opacity-5 text-primary-container">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div class="font-mono text-4xl font-bold text-primary-container mb-2">5 Minutes</div>
+<div class="text-on-surface-variant text-sm uppercase tracking-widest font-bold">To Your Complete Plan</div>
+</div>
+</div>
+<!-- Features Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[280px]">
+<!-- Money Health Score -->
+<div class="md:col-span-8 glass-card rounded-2xl p-10 flex flex-col justify-between group">
+<div class="flex justify-between items-start">
+<div class="bg-primary-container/10 p-4 rounded-xl">
+<span class="material-symbols-outlined text-primary-container text-4xl">medical_services</span>
+</div>
+<span class="text-on-surface-variant/20 font-mono text-6xl font-black group-hover:text-primary-container/10 transition-colors">01</span>
+</div>
+<div>
+<h3 class="text-2xl font-bold text-on-surface mb-3">Money Health Score</h3>
+<p class="text-on-surface-variant leading-relaxed max-w-md">Get a comprehensive diagnosis of your financial vital signs. From emergency funds to debt-to-income ratios, see exactly where you stand in seconds.</p>
+</div>
+</div>
+<!-- AI Money Chat -->
+<div class="md:col-span-4 glass-card rounded-2xl p-8 flex flex-col group overflow-hidden relative">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div class="bg-primary-container/10 p-4 rounded-xl self-start">
+<span class="material-symbols-outlined text-primary-container text-4xl">forum</span>
+</div>
+<div>
+<h3 class="text-2xl font-bold text-on-surface mb-3">AI Money Chat</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Personalized financial advice powered by Gemini. Ask anything about taxes, SIPs, or home loans.</p>
+</div>
+</div>
+<!-- Visual Decoration -->
+<div class="absolute bottom-0 right-0 w-32 h-32 bg-primary-container/5 blur-3xl rounded-full translate-x-1/2 translate-y-1/2"></div>
+</div>
+<!-- FIRE Path Planner -->
+<div class="md:col-span-4 glass-card rounded-2xl p-8 flex flex-col justify-between">
+<div class="bg-primary-container/10 p-4 rounded-xl self-start">
+<span class="material-symbols-outlined text-primary-container text-4xl">local_fire_department</span>
+</div>
+<div>
+<h3 class="text-2xl font-bold text-on-surface mb-3">FIRE Path Planner</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Financial Independence, Retire Early. Calculate your "Magic Number" and get a step-by-step investment map to reach it before 45.</p>
+</div>
+</div>
+<!-- Market Analysis (Visual Filler) -->
+<div class="md:col-span-8 glass-card rounded-2xl p-10 flex items-center justify-between relative overflow-hidden group">
+<div class="relative z-10 max-w-sm">
+<h3 class="text-2xl font-bold text-on-surface mb-3">Real-time Pulse</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">MoneyMentor scans the Indian market indices and news 24/7, keeping your plan updated with the latest economic shifts.</p>
+</div>
+<div class="absolute inset-0 opacity-20 pointer-events-none transition-transform duration-700 group-hover:scale-105">
+<div class="w-full h-full bg-gradient-to-tr from-primary-container/10 to-transparent"></div>
+</div>
+<!-- Mock Sparkline -->
+<div class="relative z-10 hidden md:block">
+<svg fill="none" height="80" viewbox="0 0 200 80" width="200" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 60L20 65L40 50L60 55L80 30L100 40L120 20L140 25L160 10L180 15L200 5" stroke="#00FF88" stroke-width="2"></path>
+<path d="M0 60L20 65L40 50L60 55L80 30L100 40L120 20L140 25L160 10L180 15L200 5V80H0V60Z" fill="url(#paint0_linear)" fill-opacity="0.1"></path>
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="paint0_linear" x1="100" x2="100" y1="5" y2="80">
+<stop stop-color="#00FF88"></stop>
+<stop offset="1" stop-color="#00FF88" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full max-w-[1100px] mx-auto px-10 py-12 flex flex-col items-center gap-4 bg-[#0F1520] rounded-t-2xl shadow-[0_-20px_40px_rgba(0,255,136,0.02)]">
+<div class="flex flex-col md:flex-row justify-between items-center w-full mb-8 pt-8 border-t border-white/5">
+<div class="text-[#00FF88] font-black tracking-tighter text-xl mb-4 md:mb-0">MoneyMentor AI</div>
+<div class="flex gap-6">
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 hover:text-[#00FF88] transition-opacity" href="#">Hackathon Info</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 hover:text-[#00FF88] transition-opacity" href="#">AI Ethics</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 hover:text-[#00FF88] transition-opacity focus:underline decoration-[#00FF88]" href="#">Privacy</a>
+</div>
+</div>
+<div class="text-center">
+<p class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/30 leading-loose max-w-2xl">
+                Built for ET AI Hackathon 2026 · Powered by Gemini AI<br/>
+                © 2024 MoneyMentor AI. Built for the Future of Finance. Powered by Advanced AI.
+            </p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+:root {
+  --surface-lowest: #080B12;
+  --surface-container: #0F1520;
+  --surface-container-low: #181B23;
+  --surface-container-highest: #32353D;
+  --primary-accent: #00FF88;
+  --tertiary-warning: #FFB800;
+  --error-danger: #FF4D6D;
+  --text-primary: #F0F4FF;
+  --text-secondary: #ACB6C8;
+
+  --font-voice: 'Plus Jakarta Sans', sans-serif;
+  --font-value: 'DM Mono', monospace;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--surface-lowest);
+  color: var(--text-primary);
+  font-family: var(--font-voice);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-num {
+  font-family: var(--font-value);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Base Headings */
+h1, h2, h3, h4, h5, h6 {
+  margin-top: 0;
+  font-weight: 700;
+}
+
+.display-lg {
+  font-size: 3.5rem;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.headline-md {
+  font-size: 1.75rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.title-sm {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.label-md {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Glass Cards */
+.glass-card {
+  background: rgba(15, 21, 32, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 136, 0.08);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 255, 136, 0.2);
+  box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.05),
+              0 20px 40px rgba(0, 255, 136, 0.04);
+}
+
+/* Primary Button */
+.btn-primary {
+  background: var(--primary-accent);
+  color: var(--surface-lowest);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-voice);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 8px var(--primary-accent);
+  transform: translateY(-1px);
+}
+
+/* Secondary Button / Ghost */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-voice);
+  font-weight: 600;
+}
+
+.btn-ghost:hover {
+  background: rgba(0, 255, 136, 0.1);
+  border-color: rgba(0, 255, 136, 0.4);
+}
+
+/* Inputs */
+.input-neon {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--surface-container-highest);
+  color: var(--text-primary);
+  font-family: var(--font-voice);
+  padding: 0.75rem 0;
+  width: 100%;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-neon:focus {
+  outline: none;
+  border-bottom-color: var(--primary-accent);
+  box-shadow: 0 1px 4px rgba(0, 255, 136, 0.2);
+}
+
+.input-neon::placeholder {
+  color: var(--text-secondary);
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #F0F4FF 0%, var(--primary-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

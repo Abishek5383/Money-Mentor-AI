@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | MoneyMentor AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #080B12;
+        }
+        .mono-font {
+            font-family: 'DM Mono', monospace;
+        }
+        .glass-card {
+            background: rgba(15, 21, 32, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 136, 0.08);
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 255, 136, 0.2);
+            box-shadow: inset 0 0 20px rgba(0, 255, 136, 0.02);
+        }
+        .primary-button-glow:hover {
+            box-shadow: 0 0 12px 2px rgba(0, 255, 136, 0.4);
+        }
+        .input-focus-effect:focus {
+            border-bottom-color: #00FF88;
+            box-shadow: 0 4px 12px -6px rgba(0, 255, 136, 0.3);
+            outline: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#32353d",
+                        "secondary-container": "#3d4757",
+                        "surface-container": "#1d2027",
+                        "on-secondary-fixed-variant": "#3d4757",
+                        "on-tertiary-fixed": "#271900",
+                        "on-tertiary": "#412d00",
+                        "surface-bright": "#363941",
+                        "on-surface-variant": "#b9cbb9",
+                        "secondary-fixed": "#d9e3f7",
+                        "primary": "#f1ffef",
+                        "on-primary-container": "#007139",
+                        "outline-variant": "#3b4b3d",
+                        "surface-dim": "#10131b",
+                        "surface-container-high": "#272a32",
+                        "on-error": "#690005",
+                        "surface": "#10131b",
+                        "surface-container-low": "#181b23",
+                        "tertiary-container": "#ffd999",
+                        "primary-fixed-dim": "#00e479",
+                        "primary-container": "#00ff88",
+                        "background": "#10131b",
+                        "on-primary-fixed": "#00210c",
+                        "on-secondary": "#273140",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#60ff99",
+                        "on-secondary-fixed": "#121c2a",
+                        "on-primary": "#003919",
+                        "secondary-fixed-dim": "#bdc7da",
+                        "surface-container-lowest": "#0b0e15",
+                        "on-surface": "#e0e2ed",
+                        "tertiary-fixed-dim": "#ffba20",
+                        "secondary": "#bdc7da",
+                        "inverse-primary": "#006d37",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2d3038",
+                        "surface-variant": "#32353d",
+                        "inverse-surface": "#e0e2ed",
+                        "on-background": "#e0e2ed",
+                        "on-secondary-container": "#acb6c8",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#ffdea8",
+                        "on-primary-fixed-variant": "#005228",
+                        "tertiary": "#fffaf7",
+                        "on-tertiary-fixed-variant": "#5e4200",
+                        "on-tertiary-container": "#815b00",
+                        "surface-tint": "#00e479",
+                        "outline": "#849585"
+                    },
+                    fontFamily: {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col">
+<!-- TopNavBar Suppression: This is a Transactional/Login page, so the TopNavBar is suppressed per the Shell Visibility Rule. -->
+<main class="flex-grow flex flex-col items-center justify-center px-6 py-12 relative overflow-hidden">
+<!-- Background Ambient Glow -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-container/5 rounded-full blur-[120px] pointer-events-none"></div>
+<!-- Login Container -->
+<div class="w-full max-w-[440px] z-10">
+<!-- Logo Section -->
+<div class="flex flex-col items-center mb-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary-container text-4xl" data-icon="account_balance_wallet" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+<span class="text-2xl font-extrabold tracking-tight text-primary-container">MoneyMentor AI</span>
+</div>
+</div>
+<!-- Card Content -->
+<div class="glass-card rounded-2xl p-10 shadow-[0_20px_40px_rgba(0,255,136,0.02)]">
+<header class="mb-8 text-center">
+<h1 class="text-3xl font-bold tracking-tight text-on-surface mb-2">Welcome Back</h1>
+<p class="text-on-surface-variant text-sm font-medium">Access your intelligent financial dashboard.</p>
+</header>
+<form class="space-y-6">
+<!-- Email Field -->
+<div class="flex flex-col">
+<label class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1 ml-1" for="email">Email Address</label>
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b border-surface-container-highest py-3 px-1 text-on-surface placeholder:text-on-surface-variant/30 input-focus-effect transition-all duration-300 font-medium" id="email" name="email" placeholder="name@company.com" type="email"/>
+<span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant/40 text-lg" data-icon="mail">mail</span>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col">
+<div class="flex justify-between items-end mb-1">
+<label class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold ml-1" for="password">Password</label>
+<a class="text-[10px] uppercase tracking-widest text-primary-container font-bold hover:underline transition-all" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<input class="w-full bg-transparent border-0 border-b border-surface-container-highest py-3 px-1 text-on-surface placeholder:text-on-surface-variant/30 input-focus-effect transition-all duration-300 mono-font" id="password" name="password" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-2 top-3 text-on-surface-variant/40 text-lg" data-icon="lock">lock</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full py-4 bg-primary-container text-surface-container-lowest font-extrabold rounded-full primary-button-glow transition-all duration-300 active:scale-[0.98] active:opacity-90 flex items-center justify-center gap-2 mt-4" type="submit">
+                        Login
+                        <span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<div class="mt-10 text-center">
+<a class="group inline-flex items-center text-sm font-semibold text-on-surface-variant hover:text-primary-container transition-colors" href="/register">
+                        New here? <span class="text-primary-container ml-1 group-hover:underline">Create account →</span>
+</a>
+</div>
+</div>
+<!-- Security Trust Signifier -->
+<div class="mt-8 flex items-center justify-center gap-4 opacity-40">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]" data-icon="shield">shield</span>
+<span class="text-[10px] uppercase tracking-widest font-bold">AES-256 Encrypted</span>
+</div>
+<div class="w-1 h-1 rounded-full bg-on-surface-variant"></div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified_user">verified_user</span>
+<span class="text-[10px] uppercase tracking-widest font-bold">ISO Certified</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer component as defined in JSON -->
+<footer class="w-full max-w-[1100px] mx-auto px-10 py-12 flex flex-col items-center gap-4 bg-[#0F1520] dark:bg-[#0F1520] rounded-t-2xl shadow-[0_-20px_40px_rgba(0,255,136,0.02)]">
+<div class="flex items-center gap-6">
+<span class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 hover:text-[#00FF88] transition-opacity cursor-pointer">Hackathon Info</span>
+<span class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 hover:text-[#00FF88] transition-opacity cursor-pointer">AI Ethics</span>
+<span class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 hover:text-[#00FF88] transition-opacity cursor-pointer">Privacy</span>
+</div>
+<p class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#F0F4FF]/50 text-center">
+            © 2024 <span class="text-[#00FF88] font-black">MoneyMentor AI</span>. Built for the Future of Finance. Powered by Advanced AI.
+        </p>
+</footer>
+</body></html>
